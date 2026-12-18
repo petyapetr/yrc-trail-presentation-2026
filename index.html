@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset='utf-8'>
+  <meta name='viewport' content='width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=0' />
+  <title>Yerevan Run · Trail Season 2026</title>
+  <link href='big.css' rel='stylesheet' type='text/css' />
+  <style>
+    /* Yerevan Run palette, taken from logo/YRC_trail.svg */
+    :root {
+      --ink: #1d1d1b;
+      --blue: #1f3c8d;
+      --green: #96b522;
+      --sky: #36a9e1;
+      --white: #fff;
+    }
+
+    body {
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      line-height: 1.05;
+    }
+
+    .dark { background: var(--ink); color: var(--white); }
+    .dark em { color: var(--green); }
+
+    /* section colours, switched per slide with data-bodyclass */
+    .blue { background: var(--blue); color: var(--white); }
+    .blue em { color: var(--sky); }
+    .green { background: var(--green); color: var(--ink); }
+    .green em { color: var(--white); }
+    .sky { background: var(--sky); color: var(--ink); }
+    .sky em { color: var(--white); }
+
+    /* a giant number */
+    .n {
+      display: block;
+      font-size: 2.6em;
+      font-weight: 900;
+      letter-spacing: -0.05em;
+      line-height: 0.9;
+    }
+
+    /* a quieter line under a title */
+    .sub {
+      display: block;
+      margin-top: 0.35em;
+      font-size: 0.38em;
+      font-weight: 600;
+      letter-spacing: 0;
+      line-height: 1.25;
+      opacity: 0.75;
+    }
+
+    /* dates and distances next to an item in a list */
+    .meta {
+      font-size: 0.5em;
+      font-weight: 600;
+      letter-spacing: 0;
+      opacity: 0.65;
+    }
+
+    .nobreak { white-space: pre; }
+
+    /* list slides shrink to fit instead of wrapping a line */
+    .list { white-space: nowrap; }
+
+    img.logo {
+      display: block;
+      width: 2.6em;
+      margin-bottom: 0.25em;
+    }
+
+    body.print-mode .n { font-size: 2em; }
+  </style>
+  <script src='big.js'></script>
+</head>
+<body class='dark'>
+
+  <!-- ============ OPENING ============ -->
+
+  <div>
+    <img class='logo' src='logo/YRC_trail.svg' alt='Yerevan Run trail logo'>
+    Trail Season <em>2026</em>
+    <span class='sub'>Yerevan Run</span>
+  </div>
+
+  <!-- ============ NUMBERS ============ -->
+
+  <div>
+    <span class='n'><em>16</em></span>
+    club trail events
+    <notes>16 club trail runs, from Jrvezh → Azat in February to Geghadir → Jrvezh at the end of November.</notes>
+  </div>
+
+  <div>
+    <span class='n'><em>300+</em></span>
+    participants
+    <notes>308 when you add up every event (counted from the registration sheets, or the organisers' headcount where there was no sheet).</notes>
+  </div>
+
+  <div>
+    <span class='n'><em>17</em></span>
+    median per event
+    <notes>Smallest: 3 (the February opener). Biggest: 41 (Azat Reservoir → Garni, Nov 15).</notes>
+  </div>
+
+  <div>
+    <span class='n'><em>100+</em></span>
+    unique runners
+  </div>
+
+  <div>
+    <span class='n nobreak'>3 → <em>41</em></span>
+    <span class='sub'>from 3 runners on the first trail in February</span>
+    <span class='sub'>to 41 — in November</span>
+    <notes>Feb 15, Jrvezh → Azat: 3 people. Nov 15, Azat Reservoir → Garni: 41.</notes>
+  </div>
+
+  <!-- ============ BEGINNERS ============ -->
+
+  <div data-bodyclass='green'>
+    <span class='n'>4</span>
+    beginner-friendly events
+    <notes>From late July on, most club trails had a short beginner route next to the long one.</notes>
+  </div>
+
+  <div class='list' data-bodyclass='green'>
+    Ijevan <span class='meta'>10 km · Aug 9</span><br>
+    Sevaberd → Geghashen <span class='meta'>11 km · Aug 30</span><br>
+    Goshavank → Parz Lake <span class='meta'>7 km · Nov 8</span><br>
+    Azat → Garni <span class='meta'>9.5 km · Nov 15</span>
+  </div>
+
+  <!-- ============ RACES ============ -->
+
+  <div data-bodyclass='blue'>
+    <span class='n'>8</span>
+    races
+    <span class='sub'>where the club showed up big time<br>across 3 countries</span>
+  </div>
+
+  <div data-bodyclass='blue'>
+    Vineyard Trail
+    <span class='sub'>May 17 · Rind, Armenia</span>
+    <notes>Club transfer from Sakharov Square.</notes>
+  </div>
+
+  <div data-bodyclass='blue'>
+    Vertical Kilometer
+    <span class='sub'>Teghenis Sky Race · Jun 13 · 5 km, +800 m</span>
+  </div>
+
+  <div data-bodyclass='blue'>
+    Geo Go Trail
+    <span class='sub'>Jun 13 · Yell Extreme Park, Yenokavan</span>
+    <notes>Same day as the Teghenis vertical kilometer.</notes>
+  </div>
+
+  <div data-bodyclass='blue'>
+    Mestia Ultra
+    <span class='sub'>Jul 18–19 · Svaneti, Georgia</span>
+    <notes>Runners from Yerevan finished 6, 21, 46, 70 and even 100 km.</notes>
+  </div>
+
+  <div data-bodyclass='blue'>
+    Kaçkar <em>by UTMB</em>
+    <span class='sub'>Sep 11–13 · Trabzon, Turkey</span>
+  </div>
+
+  <div data-bodyclass='blue'>
+    Dilijan Run
+    <span class='sub'>Oct 11 · Dilijan, Armenia</span>
+  </div>
+
+  <div data-bodyclass='blue'>
+    Yell Sport Fest
+    <span class='sub'>Oct 22–24 · Yenokavan, Armenia</span>
+    <notes>4th edition. The club went for Saturday's one-day races: Yell-6, Apaga-15 and Okon-35.</notes>
+  </div>
+
+  <div data-bodyclass='blue'>
+    Kojori Mountain Trail
+    <span class='sub'>Dec 6 · Kojori, Georgia</span>
+  </div>
+
+  <!-- ============ CLASSICS ============ -->
+
+  <div data-bodyclass='sky'>
+    Classics
+    <span class='sub'>the routes we keep coming back to</span>
+  </div>
+
+  <div class='list' data-bodyclass='sky'>
+    Winter Geghard <span class='meta'>Mar 15</span><br>
+    Semyonovka <em>×2</em> <span class='meta'>Jul 19 · Nov 8</span><br>
+    Gomodrank <span class='meta'>Jul 26</span><br>
+    Lake Sevan <span class='meta'>Aug 2</span>
+    <notes>Winter Classic: Geghard → Jervej, cut to 7.6 km by the snow. Semyonovka → Parz Lake in summer and again in autumn.</notes>
+  </div>
+
+  <!-- ============ NEW LOCATIONS ============ -->
+
+  <div>
+    New on <em>the map</em>
+  </div>
+
+  <div class='list'>
+    Noravank <span class='meta'>Apr 12 · Vayots Dzor</span><br>
+    Karmir Tev <span class='meta'>Jun 7 · Aragatsotn</span><br>
+    Ijevan <span class='meta'>Aug 9 · Tavush</span><br>
+  </div>
+
+  <!-- ============ NRC TRAIL DAY ============ -->
+
+  <div data-bodyclass='green'>
+    NRC <em>Trail Day</em>
+    <span class='sub'>with Nike Run Club Yerevan · Sun, Aug 16 · Jrvezh</span>
+    <notes>An intro to trail running and a free technique session led by Ilia Tsygankov, for complete beginners and experienced runners alike. Picnic in the park afterwards.</notes>
+  </div>
+
+  <!-- ============ TRAIL WEEKEND ============ -->
+
+  <div data-bodyclass='sky'>
+    Trail <em>Weekend</em>
+    <span class='sub'>Vayots Dzor · Sep 12–13</span>
+  </div>
+
+  <div data-bodyclass='sky'>
+    <span class='n'>2 days</span>
+    58 km · +2,400 m
+    <span class='sub'>Khors → Vernashen → Noravank</span>
+    <notes>Day 1: Khors → Shatin → Vernashen, 30 km. Day 2: Vernashen → Arpi → Noravank, 28 km. Recorded tracks: 58 km and about 2,400 m of climbing in total.</notes>
+  </div>
+  <!-- ============ FINALE ============ -->
+
+  <div>
+    One more <em>thing</em>
+  </div>
+
+  <div>
+    Angels' Gorge
+    <span class='sub'><em>Winter edition</em></span>
+    <notes>We opened the spring season here on Apr 4. Now we close the year here.</notes>
+  </div>
+
+  <div data-bodyclass='green'>
+    Sunday, <em>Dec 27</em>
+    <span class='sub'>Season finale</span>
+  </div>
+
+  <div>
+    <img class='logo' src='logo/YRC_trail.svg' alt='Yerevan Run trail logo'>
+    See you on <em>the trail</em>
+  </div>
+
+</body>
+</html>

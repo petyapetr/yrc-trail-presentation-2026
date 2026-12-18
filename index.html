@@ -149,6 +149,9 @@
     .qr-slide a { color: var(--sky); text-decoration-thickness: 0.06em; text-underline-offset: 0.12em; }
     .qr-slide a:hover { background: none; color: var(--white); }
 
+    /* full-bleed photo slides: the images are pre-cropped to the 16:10 slide shape */
+    div.slide-container { background-position: center; background-size: cover; }
+
     body.print-mode .n { font-size: 2em; }
   </style>
   <script src='big.js'></script>
@@ -213,9 +216,9 @@
   <!-- ============ RACES ============ -->
 
   <div data-bodyclass='blue'>
-    <span class='n'>8</span>
+    <span class='n'>6</span>
     races
-    <span class='sub'>where the club showed up big time<br>across 3 countries</span>
+    <span class='sub'>where the club showed up big time</span>
   </div>
 
   <div data-bodyclass='blue'>
@@ -224,16 +227,14 @@
     <notes>Club transfer from Sakharov Square.</notes>
   </div>
 
+  <div class='photo' data-background-image='photos/vineyard.webp'></div>
+
   <div data-bodyclass='blue'>
     Vertical Kilometer
     <span class='sub'>Teghenis Sky Race · Jun 13 · 5 km, +800 m</span>
   </div>
 
-  <div data-bodyclass='blue'>
-    Geo Go Trail
-    <span class='sub'>Jun 13 · Yell Extreme Park, Yenokavan</span>
-    <notes>Same day as the Teghenis vertical kilometer.</notes>
-  </div>
+  <div class='photo' data-background-image='photos/vk.webp'></div>
 
   <div data-bodyclass='blue'>
     Mestia Ultra
@@ -241,15 +242,14 @@
     <notes>Runners from Yerevan finished 6, 21, 46, 70 and even 100 km.</notes>
   </div>
 
-  <div data-bodyclass='blue'>
-    Kaçkar <em>by UTMB</em>
-    <span class='sub'>Sep 11–13 · Trabzon, Turkey</span>
-  </div>
+  <div class='photo' data-background-image='photos/mestia.webp'></div>
 
   <div data-bodyclass='blue'>
     Dilijan Run
     <span class='sub'>Oct 11 · Dilijan, Armenia</span>
   </div>
+
+  <div class='photo' data-background-image='photos/dilijan.webp'></div>
 
   <div data-bodyclass='blue'>
     Yell Sport Fest
@@ -257,10 +257,14 @@
     <notes>4th edition. The club went for Saturday's one-day races: Yell-6, Apaga-15 and Okon-35.</notes>
   </div>
 
+  <div class='photo' data-background-image='photos/yell.webp'></div>
+
   <div data-bodyclass='blue'>
     Kojori Mountain Trail
     <span class='sub'>Dec 6 · Kojori, Georgia</span>
   </div>
+
+  <div class='photo' data-background-image='photos/kojori.webp'></div>
 
   <!-- ============ CLASSICS ============ -->
 

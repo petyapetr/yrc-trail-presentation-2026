@@ -6,13 +6,19 @@
   <title>Yerevan Run · Trail Season 2026</title>
   <link href='big.css' rel='stylesheet' type='text/css' />
   <style>
-    /* Yerevan Run palette, taken from logo/YRC_trail.svg */
+    /* Yerevan Run palette, taken from both logos:
+       logo/YRC_main.svg  -> ink, navy, red, amber
+       logo/YRC_trail.svg -> ink, navy, green, sky */
     :root {
       --ink: #1d1d1b;
       --blue: #1f3c8d;
+      --red: #c82b24;
+      --amber: #e8aa3b;
       --green: #96b522;
       --sky: #36a9e1;
       --white: #fff;
+      /* navy pushed toward night, for the winter finale */
+      --night: color-mix(in srgb, var(--blue) 55%, var(--ink));
     }
 
     body {
@@ -22,15 +28,71 @@
     }
 
     .dark { background: var(--ink); color: var(--white); }
-    .dark em { color: var(--green); }
+    .dark em { color: var(--amber); }
 
     /* section colours, switched per slide with data-bodyclass */
     .blue { background: var(--blue); color: var(--white); }
-    .blue em { color: var(--sky); }
+    .blue em { color: var(--amber); }
     .green { background: var(--green); color: var(--ink); }
     .green em { color: var(--white); }
-    .sky { background: var(--sky); color: var(--ink); }
-    .sky em { color: var(--white); }
+    .amber { background: var(--amber); color: var(--ink); }
+    .amber em { color: var(--blue); }
+    .red { background: var(--red); color: var(--white); }
+    .red em { color: var(--ink); }
+
+    /* winter finale: night navy fading into icy sky, with falling snow */
+    .winter {
+      background: linear-gradient(180deg, var(--night) 0%, var(--blue) 70%, color-mix(in srgb, var(--blue) 82%, var(--sky)) 100%);
+      color: var(--white);
+    }
+    .winter em { color: var(--sky); }
+    .winter .sub { opacity: 0.85; }
+
+    /* "one more thing": the night before the winter slides, no snow yet */
+    .night { background: var(--night); color: var(--white); }
+    .night em { color: var(--sky); }
+
+    body.talk-mode.winter { background-attachment: fixed; }
+    body.talk-mode.winter::before,
+    body.talk-mode.winter::after {
+      content: '';
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      pointer-events: none;
+      background-repeat: repeat;
+    }
+    /* layers of flakes with different tile sizes, so they don't line up into a grid.
+       Each layer moves by a whole number of its own tiles per loop, so the loop never jumps,
+       and bigger (nearer) flakes fall faster than small (farther) ones. */
+    body.talk-mode.winter::before {
+      background-image:
+        radial-gradient(circle at 20% 30%, rgba(255, 255, 255, 0.95) 0 3px, transparent 4px),
+        radial-gradient(circle at 70% 60%, rgba(255, 255, 255, 0.8) 0 2.5px, transparent 3.5px),
+        radial-gradient(circle at 45% 85%, rgba(255, 255, 255, 0.7) 0 2px, transparent 3px);
+      background-size: 230px 230px, 170px 190px, 310px 270px;
+      animation: snow-near 50s linear infinite;
+    }
+    body.talk-mode.winter::after {
+      background-image:
+        radial-gradient(circle at 80% 20%, rgba(255, 255, 255, 0.5) 0 1.5px, transparent 2.5px),
+        radial-gradient(circle at 30% 50%, rgba(255, 255, 255, 0.4) 0 1px, transparent 2px),
+        radial-gradient(circle at 60% 75%, rgba(255, 255, 255, 0.35) 0 1px, transparent 2px);
+      background-size: 130px 150px, 90px 110px, 210px 170px;
+      animation: snow-far 50s linear infinite;
+    }
+    @keyframes snow-near {
+      from { background-position: 0 0, 0 0, 0 0; }
+      to { background-position: 230px 1840px, -170px 1520px, 0 1620px; }
+    }
+    @keyframes snow-far {
+      from { background-position: 0 0, 0 0, 0 0; }
+      to { background-position: 130px 900px, 0 770px, -210px 680px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      body.talk-mode.winter::before,
+      body.talk-mode.winter::after { animation: none; }
+    }
 
     /* a giant number */
     .n {
@@ -70,6 +132,22 @@
       width: 2.6em;
       margin-bottom: 0.25em;
     }
+
+    /* closing slide: QR code beside the title, on the plain dark background */
+    .qr-slide {
+      display: flex;
+      align-items: center;
+      gap: 0.6em;
+    }
+    .qr-slide img.qr {
+      flex: none;
+      width: 3.2em;
+      height: 3.2em;
+      border-radius: 0.08em;
+    }
+    .qr-slide > span { white-space: nowrap; }
+    .qr-slide a { color: var(--sky); text-decoration-thickness: 0.06em; text-underline-offset: 0.12em; }
+    .qr-slide a:hover { background: none; color: var(--white); }
 
     body.print-mode .n { font-size: 2em; }
   </style>
@@ -186,12 +264,12 @@
 
   <!-- ============ CLASSICS ============ -->
 
-  <div data-bodyclass='sky'>
+  <div data-bodyclass='amber'>
     Classics
     <span class='sub'>the routes we keep coming back to</span>
   </div>
 
-  <div class='list' data-bodyclass='sky'>
+  <div class='list' data-bodyclass='amber'>
     Winter Geghard <span class='meta'>Mar 15</span><br>
     Semyonovka <em>×2</em> <span class='meta'>Jul 19 · Nov 8</span><br>
     Gomodrank <span class='meta'>Jul 26</span><br>
@@ -221,12 +299,12 @@
 
   <!-- ============ TRAIL WEEKEND ============ -->
 
-  <div data-bodyclass='sky'>
+  <div data-bodyclass='red'>
     Trail <em>Weekend</em>
     <span class='sub'>Vayots Dzor · Sep 12–13</span>
   </div>
 
-  <div data-bodyclass='sky'>
+  <div data-bodyclass='red'>
     <span class='n'>2 days</span>
     58 km · +2,400 m
     <span class='sub'>Khors → Vernashen → Noravank</span>
@@ -234,24 +312,33 @@
   </div>
   <!-- ============ FINALE ============ -->
 
-  <div>
+  <div data-bodyclass='night'>
     One more <em>thing</em>
   </div>
 
-  <div>
+  <div data-bodyclass='winter'>
     Angels' Gorge
-    <span class='sub'><em>Winter edition</em></span>
+    <span class='sub'><em>❄ Winter edition</em></span>
     <notes>We opened the spring season here on Apr 4. Now we close the year here.</notes>
   </div>
 
-  <div data-bodyclass='green'>
+  <div data-bodyclass='winter'>
     Sunday, <em>Dec 27</em>
     <span class='sub'>Season finale</span>
   </div>
 
-  <div>
+  <div data-bodyclass='winter'>
     <img class='logo' src='logo/YRC_trail.svg' alt='Yerevan Run trail logo'>
     See you on <em>the trail</em>
+  </div>
+
+  <div class='qr-slide'>
+    <img class='qr' src='qr-yrc.svg' alt='QR code linking to yrc.slaaava.com'>
+    <span>
+      The whole season,<br><em>on a map</em>
+      <span class='sub'><a href='https://yrc.slaaava.com' target='_blank' rel='noopener'>yrc.slaaava.com</a></span>
+    </span>
+    <notes>Every 2026 club trail in 3D: routes, elevation profiles and recaps.</notes>
   </div>
 
 </body>
